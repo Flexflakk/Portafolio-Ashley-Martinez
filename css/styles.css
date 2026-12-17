@@ -1,0 +1,2756 @@
+/* ==========================================================================
+   THE ART INVITATION — ASHLEY MARTÍNEZ
+   Contemporary Digital Museum & Editorial Exhibition Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Core Museum & Stationery Palette */
+  --bg-paper: #F4EFE6;       /* Cream invitation stock */
+  --bg-bone: #FAF7F2;        /* Gallery bone white */
+  --bg-surface: #EAE3D5;     /* Warm archival paper beige */
+  --bg-ticket: #F9F5EC;      /* Cotton rag ticket face */
+  --bg-stub: #F1EADF;        /* Slightly aged stub stock */
+
+  --ink-black: #11100F;      /* Deep charcoal-black typography */
+  --ink-soft: #2A2825;       /* Body copy charcoal */
+  --mineral-gray: #6B6760;   /* Mineral gray signage & labels */
+  --mineral-light: #9A958C;  /* Faint archival metadata */
+  --hairline: rgba(17, 16, 15, 0.14);
+  --hairline-strong: rgba(17, 16, 15, 0.28);
+
+  /* Single Signature Accent: Dark Crimson / Burgundy */
+  --burgundy: #6D141C;
+  --burgundy-deep: #4A0B11;
+  --burgundy-tint: rgba(109, 20, 28, 0.08);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Motion & Layout */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tear: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-height: 64px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--bg-paper);
+  color: var(--ink-black);
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+/* Paper Grain Atmospheric Overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom Desktop Museum Cursor */
+.museum-cursor {
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  body.custom-cursor-ready {
+    cursor: none;
+  }
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button,
+  body.custom-cursor-ready [role="button"],
+  body.custom-cursor-ready input,
+  body.custom-cursor-ready textarea {
+    cursor: none;
+  }
+
+  .museum-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    mix-blend-mode: normal;
+  }
+
+  .museum-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .museum-cursor__ring {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(17, 16, 15, 0.45);
+    background: transparent;
+    transition:
+      width 0.35s var(--ease-expo),
+      height 0.35s var(--ease-expo),
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .museum-cursor__dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--burgundy);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .museum-cursor__label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bg-bone);
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-expo);
+  }
+
+  .museum-cursor.is-hovering .museum-cursor__ring {
+    width: 44px;
+    height: 44px;
+    border-color: var(--burgundy);
+    background: rgba(109, 20, 28, 0.08);
+  }
+
+  .museum-cursor.has-label .museum-cursor__ring {
+    width: auto;
+    min-width: 94px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border-color: var(--burgundy);
+    background: var(--burgundy);
+  }
+
+  .museum-cursor.has-label .museum-cursor__dot {
+    opacity: 0;
+  }
+
+  .museum-cursor.has-label .museum-cursor__label {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility Typography */
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   01. SCREEN ONE: THE INVITATION & DETACHABLE TICKET
+   ========================================================================== */
+
+.invitation-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 580;
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(circle at 50% 44%, rgba(255, 253, 248, 0.65) 0%, rgba(234, 227, 213, 0.45) 75%, rgba(220, 211, 195, 0.55) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  perspective: 1400px;
+  transition: opacity 0.7s var(--ease-expo), visibility 0.7s;
+}
+
+.invitation-stage.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Print Proof Registration Marks */
+.crop-mark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  background-color: var(--ink-black);
+}
+.crop-mark::before {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  left: 0;
+}
+.crop-mark::after {
+  height: 100%;
+  width: 1px;
+  left: 50%;
+  top: 0;
+}
+.crop-mark--tl { top: 18px; left: 18px; }
+.crop-mark--tr { top: 18px; right: 18px; }
+.crop-mark--bl { bottom: 18px; left: 18px; }
+.crop-mark--br { bottom: 18px; right: 18px; }
+
+.invitation-topbar,
+.invitation-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  z-index: 4;
+}
+
+.invitation-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.invitation-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--burgundy);
+  display: inline-block;
+}
+
+.direct-access-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.direct-access-btn:hover {
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+/* Ticket Center Stage */
+.ticket-viewport {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  z-index: 5;
+}
+
+.ticket-wrapper {
+  position: relative;
+  width: min(880px, 94vw);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+/* Contact shadow underneath the physical cardstock */
+.ticket-shadow {
+  position: absolute;
+  inset: 14px 16px -14px 16px;
+  background: radial-gradient(ellipse at center, rgba(17, 16, 15, 0.22) 0%, rgba(17, 16, 15, 0.08) 55%, transparent 78%);
+  filter: blur(14px);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.25s ease-out, opacity 0.5s ease;
+}
+
+.ticket-assembly {
+  display: grid;
+  grid-template-columns: 1fr 22px 236px;
+  align-items: stretch;
+  position: relative;
+  filter: drop-shadow(0 2px 3px rgba(17, 16, 15, 0.08)) drop-shadow(0 18px 34px rgba(17, 16, 15, 0.11));
+  transition: filter 0.35s ease;
+}
+
+.ticket-assembly.is-vibrating {
+  animation: ticketTension 0.24s linear 1;
+}
+
+@keyframes ticketTension {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-0.35deg); }
+  45% { transform: translate(2.5px, -1px) rotate(0.4deg); }
+  70% { transform: translate(-1.5px, 1.5px) rotate(-0.25deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Paper Surface Base for Body & Stub */
+.ticket-body,
+.ticket-stub {
+  position: relative;
+  background-color: var(--bg-ticket);
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%, rgba(215, 204, 186, 0.22) 100%);
+  border: 1px solid rgba(17, 16, 15, 0.15);
+  overflow: hidden;
+}
+
+/* Subtle organic edge imperfections via pseudo inset & micro-notches */
+.ticket-body::before,
+.ticket-stub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* Specular light sweep controlled by JS pointer variables */
+.ticket-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 340px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ticket-wrapper:hover .ticket-sheen {
+  opacity: 1;
+}
+
+/* Part A: Main Ticket Body */
+.ticket-body {
+  padding: clamp(1.5rem, 3.5vw, 2.65rem) clamp(1.5rem, 3.5vw, 2.75rem);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 390px;
+  clip-path: polygon(
+    0% 1px, 3% 0%, 19% 1px, 47% 0%, 73% 1px, 98% 0%,
+    100% 2%, 100% 98%,
+    97% 100%, 66% 99.6%, 34% 100%, 11% 99.7%, 0% 100%,
+    0.2% 67%, 0% 34%
+  );
+  transition: transform 0.9s var(--ease-expo), opacity 0.7s ease;
+}
+
+.ticket-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.85rem;
+}
+
+.ticket-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-black);
+  font-weight: 500;
+}
+
+.ticket-edition-no {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+/* Asymmetric Centerpiece */
+.ticket-main-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.ticket-headline-group {
+  position: relative;
+}
+
+.ticket-invited-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ink-black);
+  text-transform: uppercase;
+}
+
+.ticket-invited-title em {
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+  padding-left: clamp(0.75rem, 2.2vw, 2rem);
+}
+
+.ticket-subtitle {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  color: var(--ink-soft);
+  max-width: 34ch;
+  line-height: 1.35;
+}
+
+/* Vertical micro editorial label inside body */
+.ticket-vertical-code {
+  position: absolute;
+  right: -0.25rem;
+  top: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.2em;
+  color: var(--mineral-light);
+  text-transform: uppercase;
+}
+
+/* Metadata Plaque inside Ticket */
+.ticket-spec-list {
+  display: grid;
+  gap: 0.6rem;
+  border-left: 1px solid var(--hairline);
+  padding-left: 1.15rem;
+}
+
+.ticket-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ticket-spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+}
+
+.ticket-spec-value {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-black);
+}
+
+/* Footer row of Ticket Body: Burgundy Stamp + CTA */
+.ticket-footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.ticket-editorial-micro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ticket-micro-line {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+/* Dark Burgundy Wax / Ink Admission Seal */
+.admission-stamp {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  color: var(--burgundy);
+  transform: rotate(-11deg);
+  transition: transform 0.45s var(--ease-expo), filter 0.35s ease;
+  user-select: none;
+}
+
+.ticket-wrapper:hover .admission-stamp {
+  transform: rotate(-6deg) scale(1.04);
+}
+
+.admission-stamp.is-stamped {
+  transform: rotate(-8deg) scale(0.95);
+}
+
+.admission-stamp svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+}
+
+/* Primary Open Invitation Button */
+.open-invitation-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.45rem;
+  background-color: var(--ink-black);
+  color: var(--bg-bone);
+  border: 1px solid var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+}
+
+.open-invitation-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--burgundy);
+  transform: translateX(-102%);
+  transition: transform 0.45s var(--ease-expo);
+  z-index: 0;
+}
+
+.open-invitation-btn span,
+.open-invitation-btn .arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.open-invitation-btn:hover::after {
+  transform: translateX(0);
+}
+
+.open-invitation-btn:hover {
+  border-color: var(--burgundy);
+}
+
+.open-invitation-btn .arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.open-invitation-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Perforation Column (Physical Punched Line) */
+.ticket-perforation {
+  position: relative;
+  width: 22px;
+  background-color: var(--bg-ticket);
+  border-top: 1px solid rgba(17, 16, 15, 0.15);
+  border-bottom: 1px solid rgba(17, 16, 15, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+  user-select: none;
+  transition: background-color 0.35s ease, transform 0.4s ease, opacity 0.45s ease;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bg-paper);
+  border: 1px solid rgba(17, 16, 15, 0.16);
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.ticket-perforation::before { top: -11px; }
+.ticket-perforation::after { bottom: -11px; }
+
+.perforation-dots {
+  width: 2px;
+  height: calc(100% - 26px);
+  margin: 13px 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(17, 16, 15, 0.38) 0px,
+    rgba(17, 16, 15, 0.38) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+  transition: background-image 0.3s ease, transform 0.35s ease;
+}
+
+.ticket-wrapper:hover .perforation-dots,
+.ticket-assembly.is-tearing .perforation-dots {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--burgundy) 0px,
+    var(--burgundy) 6px,
+    transparent 6px,
+    transparent 11px
+  );
+}
+
+.perforation-crease {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17,16,15,0.06) 0%, transparent 45%, rgba(17,16,15,0.08) 100%);
+  pointer-events: none;
+}
+
+/* Part B: Detachable Stub */
+.ticket-stub {
+  background-color: var(--bg-stub);
+  border-left: none;
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  transform-origin: top left;
+  cursor: grab;
+  user-select: none;
+  clip-path: polygon(
+    0% 0%, 98% 0.3%, 100% 4%, 99.5% 45%, 100% 97%,
+    97% 100%, 2% 99.6%, 0% 100%
+  );
+  transition: transform 0.72s var(--ease-tear), opacity 0.6s ease, box-shadow 0.4s ease;
+}
+
+.ticket-stub:active {
+  cursor: grabbing;
+}
+
+.stub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.65rem;
+}
+
+.stub-admit {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.stub-serial {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--mineral-gray);
+}
+
+.stub-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.stub-number-large {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink-black);
+}
+
+.stub-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stub-drag-hint::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background-color: var(--burgundy);
+}
+
+.stub-barcode-block {
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.barcode-svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.barcode-digits {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.22em;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* Detach Animation States */
+.ticket-assembly.is-tearing .ticket-perforation {
+  opacity: 0;
+  transform: scaleY(0.92);
+}
+
+.ticket-assembly.is-torn .ticket-stub {
+  transform: translate(110px, 54px) rotate(16deg);
+  box-shadow: 0 24px 48px rgba(17, 16, 15, 0.2);
+}
+
+.ticket-assembly.is-entering .ticket-stub {
+  transform: translate(280px, 140px) rotate(28deg);
+  opacity: 0;
+}
+
+.ticket-assembly.is-entering .ticket-body {
+  transform: scale(1.06);
+  opacity: 0;
+}
+
+/* Admission Granted Stamp Banner */
+.admission-granted-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 620;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.45s var(--ease-expo), transform 0.55s var(--ease-expo);
+}
+
+.admission-granted-overlay.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.admission-granted-badge {
+  border: 2px solid var(--burgundy);
+  padding: 0.7rem 1.75rem;
+  background-color: rgba(250, 247, 242, 0.92);
+  color: var(--burgundy);
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.admission-granted-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   02. ARCHITECTURAL MUSEUM DOORS TRANSITION
+   ========================================================================== */
+
+.museum-doors {
+  position: fixed;
+  inset: 0;
+  z-index: 540;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.museum-doors.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.museum-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--bg-paper);
+  border-color: rgba(17, 16, 15, 0.16);
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  transform: translateX(0%);
+  transition: transform 1.25s var(--ease-expo);
+}
+
+.museum-door--left {
+  left: 0;
+  border-right: 1px solid rgba(17, 16, 15, 0.22);
+  justify-content: flex-end;
+  box-shadow: inset -24px 0 60px rgba(17, 16, 15, 0.05);
+}
+
+.museum-door--right {
+  right: 0;
+  border-left: 1px solid rgba(17, 16, 15, 0.22);
+  justify-content: flex-start;
+  box-shadow: inset 24px 0 60px rgba(17, 16, 15, 0.05);
+}
+
+.museum-door__panel-lines {
+  position: absolute;
+  inset: 8vh 10%;
+  border: 1px solid rgba(17, 16, 15, 0.09);
+  pointer-events: none;
+}
+
+.museum-doors.is-opening .museum-door--left {
+  transform: translateX(-104%);
+}
+
+.museum-doors.is-opening .museum-door--right {
+  transform: translateX(104%);
+}
+
+/* ==========================================================================
+   03. MUSEUM SIGNAGE NAVIGATION & KEEPSAKE STUB
+   ========================================================================== */
+
+.museum-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 400;
+  height: var(--nav-height);
+  background: rgba(250, 247, 242, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.7s var(--ease-expo), opacity 0.6s ease;
+}
+
+.museum-nav.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.museum-progress-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--burgundy);
+  transition: width 0.1s linear;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.nav-brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: contrast(1.1);
+}
+
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.nav-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.nav-brand-room {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--burgundy);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-rooms {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-room-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+  border: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-room-link:hover {
+  color: var(--ink-black);
+}
+
+.nav-room-link.is-active {
+  color: var(--ink-black);
+  border-color: var(--hairline-strong);
+  background-color: var(--bg-paper);
+}
+
+.nav-room-link.is-active .nav-room-num {
+  color: var(--burgundy);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.keepsake-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  background: var(--bg-paper);
+  border: 1px dashed rgba(109, 20, 28, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.keepsake-btn:hover {
+  background-color: var(--burgundy);
+  color: var(--bg-bone);
+}
+
+/* Side Floorplan / Room Wayfinding Rail (Desktop) */
+.side-wayfinding {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.side-wayfinding.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-wayfinding__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--mineral-light);
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.side-wayfinding__label {
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  background: rgba(250, 247, 242, 0.92);
+  padding: 0.15rem 0.4rem;
+}
+
+.side-wayfinding__item:hover .side-wayfinding__label,
+.side-wayfinding:hover .side-wayfinding__item.is-active .side-wayfinding__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-wayfinding__tick {
+  width: 14px;
+  height: 1px;
+  background-color: var(--mineral-light);
+  transition: width 0.3s var(--ease-expo), background-color 0.3s ease;
+}
+
+.side-wayfinding__item.is-active {
+  color: var(--burgundy);
+}
+
+.side-wayfinding__item.is-active .side-wayfinding__tick {
+  width: 28px;
+  height: 2px;
+  background-color: var(--burgundy);
+}
+
+/* ==========================================================================
+   04. MUSEUM ROOMS SHARED ARCHITECTURE
+   ========================================================================== */
+
+.museum-main {
+  opacity: 0;
+  transform: scale(0.975);
+  transform-origin: center top;
+  transition: opacity 0.95s var(--ease-expo), transform 1.15s var(--ease-expo);
+  padding-top: var(--nav-height);
+}
+
+.museum-main.is-entered {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.museum-room {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter);
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (min-width: 981px) {
+  .museum-room {
+    padding-right: max(var(--gutter), 5.5rem);
+  }
+}
+
+.museum-room--bone { background-color: var(--bg-bone); }
+.museum-room--cream { background-color: var(--bg-paper); }
+.museum-room--beige { background-color: var(--bg-surface); }
+
+.room-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Architectural Wall Signage at Top of Each Sala */
+.room-signage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.room-signage__index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--burgundy);
+  text-transform: uppercase;
+}
+
+.room-signage__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-black);
+  text-transform: uppercase;
+}
+
+.room-signage__note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+/* Reveal Scroll Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-expo), transform 0.95s var(--ease-expo);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="scale"] {
+  opacity: 0;
+  transform: scale(0.95) translateY(18px);
+}
+
+[data-reveal="scale"].is-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ==========================================================================
+   SALA 01 — ARTIST STATEMENT
+   ========================================================================== */
+
+.sala01-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.sala01-hero-type {
+  position: relative;
+}
+
+.sala01-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.sala01-eyebrow-line {
+  width: 36px;
+  height: 1px;
+  background-color: var(--burgundy);
+}
+
+.sala01-artist-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 7.6vw, 6.7rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--ink-black);
+}
+
+.sala01-artist-name span {
+  display: block;
+}
+
+.sala01-artist-name .indent {
+  padding-left: clamp(1.5rem, 6vw, 5.5rem);
+  font-style: italic;
+}
+
+.sala01-subtitle {
+  margin: 1.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+}
+
+.sala01-portrait-wrap {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.sala01-vertical-caption {
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.museum-plate-frame {
+  position: relative;
+  background: var(--bg-paper);
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--hairline);
+}
+
+.museum-plate-frame img {
+  width: 100%;
+  object-fit: cover;
+  filter: contrast(1.02);
+  transition: transform 0.9s var(--ease-expo);
+}
+
+.sala01-seal-overlay {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1rem;
+  width: 96px;
+  height: 96px;
+  color: var(--burgundy);
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+/* Editorial Statement Columns */
+.sala01-texts {
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+.editorial-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.editorial-block__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.editorial-block__body {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.editorial-block__body--lead::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.6rem;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.65rem;
+  padding-top: 0.2rem;
+  color: var(--burgundy);
+}
+
+.sala01-pullquote {
+  margin-top: 2rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--burgundy);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  line-height: 1.35;
+  color: var(--ink-black);
+}
+
+/* ==========================================================================
+   SALA 02 — THE COLLECTION (Asymmetric Museum Hanging)
+   ========================================================================== */
+
+.collection-intro-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.collection-headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.5vw, 4.7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.collection-headline em {
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+.collection-index-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.plate-jump-btn {
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.plate-jump-btn:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+/* Asymmetrical Curatorial Hanging Stack */
+.collection-exhibition {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 10vw, 9.5rem);
+}
+
+.exhibit-piece {
+  position: relative;
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+}
+
+/* Distinct Asymmetric Layouts per Plate (never a uniform grid!) */
+.exhibit-piece--1 {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.exhibit-piece--2 {
+  grid-template-columns: 0.78fr 1.22fr;
+}
+
+.exhibit-piece--3 {
+  grid-template-columns: 1.05fr 0.95fr;
+  padding-left: clamp(0rem, 5vw, 4.5rem);
+}
+
+.exhibit-piece--4 {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.exhibit-piece--5 {
+  grid-template-columns: 0.95fr 1.05fr;
+  padding-right: clamp(0rem, 6vw, 5rem);
+}
+
+.exhibit-piece--6 {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.exhibit-visual {
+  position: relative;
+  cursor: pointer;
+}
+
+.exhibit-piece--2 .exhibit-visual,
+.exhibit-piece--4 .exhibit-visual {
+  order: 2;
+}
+
+.exhibit-piece--2 .exhibit-plaque,
+.exhibit-piece--4 .exhibit-plaque {
+  order: 1;
+}
+
+.exhibit-float-num {
+  position: absolute;
+  top: -1.85rem;
+  left: -0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  line-height: 1;
+  color: rgba(17, 16, 15, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.exhibit-frame {
+  position: relative;
+  background-color: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  z-index: 1;
+  transition: transform 0.65s var(--ease-expo), border-color 0.35s ease;
+}
+
+.exhibit-frame--compact {
+  max-width: 440px;
+  margin-left: auto;
+}
+
+.exhibit-frame--tondo {
+  max-width: 520px;
+}
+
+.exhibit-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.exhibit-img-wrap img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-expo);
+}
+
+.exhibit-visual:hover .exhibit-frame {
+  border-color: var(--burgundy);
+}
+
+.exhibit-visual:hover .exhibit-img-wrap img {
+  transform: scale(1.03);
+}
+
+/* Secondary Detail Study Floating Beside Painting */
+.exhibit-companion-study {
+  position: absolute;
+  right: -2.25rem;
+  bottom: -2rem;
+  width: clamp(110px, 16vw, 175px);
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline-strong);
+  padding: 0.4rem;
+  z-index: 3;
+  box-shadow: 0 12px 24px rgba(17, 16, 15, 0.09);
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.exhibit-piece--2 .exhibit-companion-study,
+.exhibit-piece--4 .exhibit-companion-study {
+  right: auto;
+  left: -2rem;
+}
+
+.exhibit-visual:hover .exhibit-companion-study {
+  transform: translateY(-6px);
+}
+
+.exhibit-companion-study img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.exhibit-companion-caption {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+/* Museum Wall Label Plaque */
+.exhibit-plaque {
+  position: relative;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-left: 1px solid var(--hairline-strong);
+  background: rgba(250, 247, 242, 0.55);
+}
+
+.exhibit-plaque__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--burgundy);
+  text-transform: uppercase;
+}
+
+.exhibit-plaque__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.exhibit-plaque__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.15rem;
+}
+
+.spec-cell__k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.spec-cell__v {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-black);
+}
+
+.exhibit-plaque__desc {
+  margin: 0 0 1.5rem;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.exhibit-inspect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: 1px solid var(--ink-black);
+  padding: 0.65rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.exhibit-inspect-btn:hover {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--bg-bone);
+}
+
+/* ==========================================================================
+   SALA 03 — CREATIVE PROCESS (Archival Research Table & Atelier)
+   ========================================================================== */
+
+.process-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.process-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.5vw, 3.85rem);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.process-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+/* Visual Research Table: Pinned Materiality Fragments */
+.research-table {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background-color: rgba(250, 247, 242, 0.45);
+  border: 1px solid var(--hairline);
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.study-pin {
+  position: relative;
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  padding: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-expo), border-color 0.3s ease;
+}
+
+.study-pin::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 12px;
+  background: rgba(109, 20, 28, 0.14);
+  border: 1px solid rgba(109, 20, 28, 0.25);
+}
+
+.study-pin:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  border-color: var(--burgundy);
+  z-index: 4;
+}
+
+.study-pin--a { grid-column: span 4; transform: rotate(-0.8deg); }
+.study-pin--b { grid-column: span 3; transform: rotate(0.9deg); margin-top: 1.5rem; }
+.study-pin--c { grid-column: span 5; transform: rotate(-0.5deg); }
+.study-pin--d { grid-column: span 3; transform: rotate(0.7deg); }
+.study-pin--e { grid-column: span 4; transform: rotate(-1deg); margin-top: -0.75rem; }
+.study-pin--f { grid-column: span 5; transform: rotate(0.5deg); }
+
+.study-pin img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.study-pin__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+/* Atelier Practices / Services Dossier */
+.atelier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hairline-strong);
+  margin-bottom: 2rem;
+}
+
+.atelier-header h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.atelier-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.atelier-item {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 1.25rem;
+  padding: 1.15rem;
+  background-color: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  align-items: start;
+}
+
+.atelier-item__img {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border: 1px solid var(--hairline);
+}
+
+.atelier-item__code {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--burgundy);
+  text-transform: uppercase;
+}
+
+.atelier-item__title {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.atelier-item__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SALA 04 — ABOUT THE ARTIST (Exhibition Catalog Spread)
+   ========================================================================== */
+
+.about-spread {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.about-portrait-col {
+  position: relative;
+}
+
+.about-portrait-frame {
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  padding: 1rem;
+}
+
+.about-portrait-frame img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.about-catalog-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.about-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.about-bio-text {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* Curated Curriculum Dossier */
+.cv-dossier {
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: 1.75rem;
+}
+
+.cv-dossier__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cv-dossier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dossier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--ink-black);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.dossier-btn:hover {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--bg-bone);
+}
+
+.cv-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.75rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.5rem;
+}
+
+.cv-fact__k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.cv-fact__v {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cv-timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 1rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px dashed var(--hairline);
+}
+
+.cv-entry__period {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--burgundy);
+}
+
+.cv-entry__role {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.cv-entry__org {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--mineral-gray);
+  margin-top: 0.15rem;
+}
+
+.cv-entry__desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   SALA 05 — CONTACT / VISITOR INFORMATION
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.contact-prompt {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.contact-plaques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.contact-plaque {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--hairline);
+  background: var(--bg-bone);
+  transition: border-color 0.25s ease;
+}
+
+.contact-plaque:hover {
+  border-color: var(--burgundy);
+}
+
+.contact-plaque__k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.contact-plaque__v {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-black);
+  word-break: break-word;
+}
+
+/* Visitor Form */
+.visitor-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline-strong);
+}
+
+.visitor-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mineral-gray);
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 0.55rem 0.2rem;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--burgundy);
+}
+
+.visitor-form__submit {
+  justify-self: start;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--ink-black);
+  color: var(--bg-bone);
+  border: 1px solid var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.visitor-form__submit:hover {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.form-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--burgundy);
+  min-height: 1.2em;
+}
+
+.contact-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-art-frame {
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  padding: 1rem;
+}
+
+.contact-art-frame img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Closing Monumental Plaque */
+.museum-closing {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.closing-phrase {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6.2vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.closing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--mineral-gray);
+  text-transform: uppercase;
+}
+
+.replay-ticket-btn {
+  background: transparent;
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.replay-ticket-btn:hover {
+  background-color: var(--burgundy);
+  color: var(--bg-bone);
+}
+
+/* ==========================================================================
+   05. ARTWORK INSPECTION MODAL & ARCHIVE LIGHTBOXES
+   ========================================================================== */
+
+.museum-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background-color: rgba(244, 239, 230, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-expo), visibility 0.45s;
+}
+
+.museum-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.museum-modal__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.museum-modal__close {
+  background: transparent;
+  border: 1px solid var(--ink-black);
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.museum-modal__close:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--bg-bone);
+}
+
+.museum-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.modal-stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-img-frame {
+  position: relative;
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline-strong);
+  padding: 1rem;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.modal-img-frame.is-zoomed {
+  cursor: zoom-out;
+}
+
+.modal-img-frame img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  margin: 0 auto;
+  transition: transform 0.35s ease;
+}
+
+.modal-img-frame.is-zoomed img {
+  transform: scale(1.85);
+}
+
+.modal-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.modal-thumb-btn {
+  padding: 0.25rem;
+  background: var(--bg-bone);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  width: 74px;
+  height: 74px;
+  transition: border-color 0.2s ease;
+}
+
+.modal-thumb-btn.is-active {
+  border: 2px solid var(--burgundy);
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-info-panel {
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.modal-nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Simple Centered Modal for CV / Keepsake Stub */
+.archive-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 750;
+  background: rgba(17, 16, 15, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.archive-dialog.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.archive-dialog__card {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--bg-bone);
+  border: 1px solid var(--ink-black);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.archive-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ==========================================================================
+   06. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .ticket-assembly {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .ticket-body {
+    border-right: 1px solid rgba(17, 16, 15, 0.15);
+    border-bottom: none;
+    min-height: auto;
+  }
+
+  .ticket-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-spec-list {
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    padding-left: 0;
+    padding-top: 0.9rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ticket-perforation {
+    width: 100%;
+    height: 22px;
+    border-top: none;
+    border-bottom: none;
+    border-left: 1px solid rgba(17, 16, 15, 0.15);
+    border-right: 1px solid rgba(17, 16, 15, 0.15);
+    flex-direction: row;
+  }
+
+  .ticket-perforation::before {
+    top: 50%;
+    left: -11px;
+    transform: translateY(-50%);
+  }
+
+  .ticket-perforation::after {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: -11px;
+    transform: translateY(-50%);
+  }
+
+  .perforation-dots {
+    width: calc(100% - 26px);
+    height: 2px;
+    margin: 0 13px;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(17, 16, 15, 0.38) 0px,
+      rgba(17, 16, 15, 0.38) 5px,
+      transparent 5px,
+      transparent 11px
+    );
+  }
+
+  .ticket-wrapper:hover .perforation-dots,
+  .ticket-assembly.is-tearing .perforation-dots {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--burgundy) 0px,
+      var(--burgundy) 6px,
+      transparent 6px,
+      transparent 11px
+    );
+  }
+
+  .ticket-stub {
+    border-left: 1px solid rgba(17, 16, 15, 0.15);
+    border-top: none;
+    padding: 1.15rem 1.5rem;
+  }
+
+  .ticket-assembly.is-torn .ticket-stub {
+    transform: translate(18px, 64px) rotate(6deg);
+  }
+
+  .ticket-assembly.is-entering .ticket-stub {
+    transform: translate(45px, 140px) rotate(12deg);
+    opacity: 0;
+  }
+
+  .nav-rooms {
+    display: none;
+  }
+
+  .side-wayfinding {
+    display: none;
+  }
+
+  .sala01-grid,
+  .sala01-texts,
+  .collection-intro-row,
+  .exhibit-piece,
+  .process-intro,
+  .atelier-list,
+  .about-spread,
+  .contact-grid,
+  .museum-modal__body {
+    grid-template-columns: 1fr !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .exhibit-piece--2 .exhibit-visual,
+  .exhibit-piece--4 .exhibit-visual {
+    order: 0;
+  }
+
+  .exhibit-piece--2 .exhibit-plaque,
+  .exhibit-piece--4 .exhibit-plaque {
+    order: 1;
+  }
+
+  .exhibit-companion-study {
+    right: 0.75rem;
+    left: auto !important;
+    bottom: -1.25rem;
+    width: 112px;
+  }
+
+  .study-pin--a,
+  .study-pin--b,
+  .study-pin--c,
+  .study-pin--d,
+  .study-pin--e,
+  .study-pin--f {
+    grid-column: span 6;
+    margin-top: 0;
+    transform: none;
+  }
+
+  .collection-index-bar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .invitation-stage {
+    padding: 1rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .crop-mark {
+    width: 12px;
+    height: 12px;
+    opacity: 0.28;
+  }
+  .crop-mark--tl { top: 6px; left: 6px; }
+  .crop-mark--tr { top: 6px; right: 6px; }
+  .crop-mark--bl { bottom: 6px; left: 6px; }
+  .crop-mark--br { bottom: 6px; right: 6px; }
+
+  .invitation-topbar,
+  .invitation-bottombar {
+    padding: 0 0.35rem;
+  }
+
+  .invitation-topbar .mono-tag,
+  .invitation-bottombar .mono-tag,
+  .direct-access-btn {
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ticket-viewport {
+    padding: 0.45rem 0;
+  }
+
+  .ticket-body {
+    padding: 1.15rem 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .ticket-header-row {
+    padding-bottom: 0.55rem;
+    gap: 0.4rem;
+  }
+
+  .ticket-invited-title {
+    font-size: 2.05rem;
+  }
+
+  .ticket-subtitle {
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .ticket-main-grid {
+    gap: 0.85rem;
+  }
+
+  .ticket-spec-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+  }
+
+  .ticket-spec-value {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+
+  .ticket-footer-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.65rem 0.75rem;
+    padding-top: 0.65rem;
+  }
+
+  .ticket-editorial-micro {
+    gap: 0.15rem;
+  }
+
+  .ticket-micro-line {
+    font-size: 0.5rem;
+    letter-spacing: 0.09em;
+  }
+
+  .admission-stamp {
+    position: static;
+    width: 62px;
+    height: 62px;
+    justify-self: end;
+  }
+
+  .open-invitation-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .ticket-stub {
+    padding: 0.85rem 1.15rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "top barcode"
+      "mid barcode";
+    align-items: center;
+    gap: 0.35rem 1rem;
+  }
+
+  .stub-top {
+    grid-area: top;
+    border-bottom: none;
+    padding-bottom: 0;
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .stub-middle {
+    grid-area: mid;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0;
+  }
+
+  .stub-number-large {
+    font-size: 1.45rem;
+  }
+
+  .stub-barcode-block {
+    grid-area: barcode;
+    border-top: none;
+    border-left: 1px solid var(--hairline);
+    padding-top: 0;
+    padding-left: 0.85rem;
+    width: 122px;
+  }
+
+  .barcode-svg {
+    height: 30px;
+  }
+
+  .barcode-digits {
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  .room-signage {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .exhibit-plaque__specs,
+  .cv-facts-grid,
+  .cv-entry,
+  .contact-plaques,
+  .visitor-form__row,
+  .atelier-item {
+    grid-template-columns: 1fr;
+  }
+
+  .study-pin--a,
+  .study-pin--b,
+  .study-pin--c,
+  .study-pin--d,
+  .study-pin--e,
+  .study-pin--f {
+    grid-column: span 12;
+  }
+
+  .keepsake-btn span.hide-sm {
+    display: none;
+  }
+}
+
+/* Mobile Bottom Room Bar */
+.mobile-room-bar {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .mobile-room-bar {
+    position: fixed;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    z-index: 380;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.45rem;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: 0 8px 24px rgba(17, 16, 15, 0.12);
+    transition: transform 0.6s var(--ease-expo);
+  }
+
+  .mobile-room-bar.is-visible {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mobile-room-bar a {
+    padding: 0.4rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--mineral-gray);
+  }
+
+  .mobile-room-bar a.is-active {
+    background: var(--burgundy);
+    color: var(--bg-bone);
+  }
+}
+
+/* ==========================================================================
+   07. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

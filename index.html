@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashley Martínez — Private Art Exhibition | Invitation No. 001</title>
+  <meta
+    name="description"
+    content="The Art Invitation — Portafolio de Artes Visuales 2025-2026 de Ashley Martínez. Una exploración de arte, identidad y percepción."
+  />
+
+  <!-- Editorial Museum Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Subtle Paper Grain Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Museum Cursor -->
+  <div id="museum-cursor" class="museum-cursor" aria-hidden="true">
+    <div class="museum-cursor__ring">
+      <span id="cursor-label" class="museum-cursor__label"></span>
+    </div>
+    <div class="museum-cursor__dot"></div>
+  </div>
+
+  <!-- =====================================================================
+       01. SCREEN ONE: THE INVITATION & DETACHABLE TICKET
+       ===================================================================== -->
+  <section
+    id="invitation-stage"
+    class="invitation-stage"
+    aria-label="Invitación a la exposición"
+  >
+    <div class="crop-mark crop-mark--tl" aria-hidden="true"></div>
+    <div class="crop-mark crop-mark--tr" aria-hidden="true"></div>
+    <div class="crop-mark crop-mark--bl" aria-hidden="true"></div>
+    <div class="crop-mark crop-mark--br" aria-hidden="true"></div>
+
+    <header class="invitation-topbar">
+      <div class="invitation-meta">
+        <span class="invitation-dot" aria-hidden="true"></span>
+        <span class="mono-tag">ARCHIVE REF. AM-001 // EDITION 2025–2026</span>
+      </div>
+      <button
+        id="direct-access-btn"
+        class="direct-access-btn"
+        type="button"
+        data-cursor-label="ENTRAR"
+      >
+        Acceso directo →
+      </button>
+    </header>
+
+    <div class="ticket-viewport">
+      <div id="ticket-wrapper" class="ticket-wrapper">
+        <div id="ticket-shadow" class="ticket-shadow" aria-hidden="true"></div>
+
+        <article
+          id="ticket-assembly"
+          class="ticket-assembly"
+          aria-label="Ticket físico de acceso a la exposición"
+        >
+          <!-- A. CUERPO PRINCIPAL -->
+          <div id="ticket-body" class="ticket-body">
+            <div class="ticket-sheen" aria-hidden="true"></div>
+
+            <div class="ticket-header-row">
+              <span class="ticket-kicker">PRIVATE ART EXHIBITION</span>
+              <span class="ticket-edition-no">INVITATION No. 001</span>
+            </div>
+
+            <div class="ticket-main-grid">
+              <div class="ticket-headline-group">
+                <span class="ticket-vertical-code" aria-hidden="true">FOLIO 001 // PRIVATE VIEW</span>
+                <h1 class="ticket-headline ticket-invited-title">
+                  YOU ARE
+                  <em>INVITED</em>
+                </h1>
+                <p class="ticket-subtitle">
+                  An exploration of art, identity and perception.
+                </p>
+              </div>
+
+              <dl class="ticket-spec-list">
+                <div class="ticket-spec-item">
+                  <dt class="ticket-spec-label">ARTIST</dt>
+                  <dd class="ticket-spec-value">ASHLEY MARTÍNEZ</dd>
+                </div>
+                <div class="ticket-spec-item">
+                  <dt class="ticket-spec-label">EXHIBITION</dt>
+                  <dd class="ticket-spec-value">DIGITAL ART EXPERIENCE</dd>
+                </div>
+                <div class="ticket-spec-item">
+                  <dt class="ticket-spec-label">ACCESS</dt>
+                  <dd class="ticket-spec-value">PRIVATE COLLECTION</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="ticket-footer-row">
+              <div class="ticket-editorial-micro">
+                <span class="ticket-micro-line">EDITION: 001 / PRIVATE ARCHIVE</span>
+                <span class="ticket-micro-line">CLASSIFICATION: VISUAL ARTS — OIL &amp; MIXED MEDIA</span>
+                <span class="ticket-micro-line">CURATORIAL CODE: AM-EXP-2526</span>
+              </div>
+
+              <!-- Dark Burgundy Admission Seal -->
+              <div id="admission-stamp" class="admission-stamp" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2" />
+                  <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="28" stroke="currentColor" stroke-width="1" />
+                  <path
+                    id="stamp-arc-top"
+                    d="M 19,60 A 41,41 0 1,1 101,60"
+                    fill="none"
+                  />
+                  <path
+                    id="stamp-arc-bottom"
+                    d="M 101,60 A 41,41 0 1,1 19,60"
+                    fill="none"
+                  />
+                  <text font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="2.2" fill="currentColor">
+                    <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">PRIVATE COLLECTION</textPath>
+                  </text>
+                  <text font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="2.4" fill="currentColor">
+                    <textPath href="#stamp-arc-bottom" startOffset="50%" text-anchor="middle">ADMITTED · NO. 001</textPath>
+                  </text>
+                  <text
+                    x="60"
+                    y="57"
+                    text-anchor="middle"
+                    font-family="IBM Plex Mono, monospace"
+                    font-size="8.5"
+                    font-weight="500"
+                    letter-spacing="1.6"
+                    fill="currentColor"
+                  >
+                    AM-001
+                  </text>
+                  <text
+                    x="60"
+                    y="69"
+                    text-anchor="middle"
+                    font-family="Cormorant Garamond, serif"
+                    font-style="italic"
+                    font-size="11"
+                    fill="currentColor"
+                  >
+                    Verified
+                  </text>
+                </svg>
+              </div>
+
+              <button
+                id="open-invitation-btn"
+                class="open-invitation-btn"
+                type="button"
+                data-cursor-label="DESPRENDER"
+              >
+                <span>OPEN INVITATION</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PERFORATED TEAR LINE -->
+          <div
+            id="ticket-perforation"
+            class="ticket-perforation"
+            title="Desprender talón"
+            aria-hidden="true"
+          >
+            <div class="perforation-crease"></div>
+            <div class="perforation-dots"></div>
+          </div>
+
+          <!-- B. TALÓN DESPRENDIBLE -->
+          <aside
+            id="ticket-stub"
+            class="ticket-stub"
+            role="button"
+            tabindex="0"
+            aria-label="Talón desprendible Admit One, presiona o arrastra para abrir la invitación"
+            data-cursor-label="DESPRENDER"
+          >
+            <div class="ticket-sheen" aria-hidden="true"></div>
+
+            <div class="stub-top">
+              <span class="stub-admit">ADMIT ONE</span>
+              <span class="stub-serial">001 / 001</span>
+            </div>
+
+            <div class="stub-middle">
+              <span class="mono-tag">ACCESS PASS</span>
+              <span class="stub-number-large">No. 001</span>
+              <span class="stub-drag-hint">DESPRENDER</span>
+            </div>
+
+            <div class="stub-barcode-block">
+              <svg class="barcode-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="3" height="38" fill="#11100F" />
+                <rect x="8" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="13" y="2" width="5" height="38" fill="#11100F" />
+                <rect x="21" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="26" y="2" width="4" height="38" fill="#11100F" />
+                <rect x="34" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="39" y="2" width="2.5" height="38" fill="#11100F" />
+                <rect x="45" y="2" width="6" height="38" fill="#11100F" />
+                <rect x="54" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="59" y="2" width="3.5" height="38" fill="#11100F" />
+                <rect x="66" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="72" y="2" width="4.5" height="38" fill="#11100F" />
+                <rect x="80" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="85" y="2" width="3" height="38" fill="#11100F" />
+                <rect x="92" y="2" width="5.5" height="38" fill="#11100F" />
+                <rect x="101" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="106" y="2" width="2.5" height="38" fill="#11100F" />
+                <rect x="112" y="2" width="4.5" height="38" fill="#11100F" />
+                <rect x="120" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="125" y="2" width="3.5" height="38" fill="#11100F" />
+                <rect x="132" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="138" y="2" width="5" height="38" fill="#11100F" />
+                <rect x="146" y="2" width="1.5" height="38" fill="#11100F" />
+                <rect x="151" y="2" width="3" height="38" fill="#11100F" />
+                <rect x="158" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="163" y="2" width="4.5" height="38" fill="#11100F" />
+                <rect x="171" y="2" width="2" height="38" fill="#11100F" />
+                <rect x="175" y="2" width="3" height="38" fill="#11100F" />
+              </svg>
+              <span class="barcode-digits">AM · 001 · 2025 · 2026</span>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </div>
+
+    <footer class="invitation-bottombar">
+      <span class="mono-tag">ARTES VISUALES · PINTURA, MEDIOS DIGITALES Y AUDIOVISUALES</span>
+      <span class="mono-tag">ARRASTRA EL TALÓN O PULSA OPEN INVITATION</span>
+    </footer>
+  </section>
+
+  <!-- Admission Granted Stamp Banner -->
+  <div id="admission-granted" class="admission-granted-overlay" aria-live="polite">
+    <div class="admission-granted-badge">ADMISSION GRANTED.</div>
+    <span class="admission-granted-sub">ENTERING DIGITAL EXHIBITION · SALA 01</span>
+  </div>
+
+  <!-- Architectural Museum Doors Transition -->
+  <div id="museum-doors" class="museum-doors" aria-hidden="true">
+    <div class="museum-door museum-door--left">
+      <div class="museum-door__panel-lines"></div>
+    </div>
+    <div class="museum-door museum-door--right">
+      <div class="museum-door__panel-lines"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       02. MUSEUM SIGNAGE NAVIGATION
+       ===================================================================== -->
+  <nav id="museum-nav" class="museum-nav" aria-label="Señalización de salas del museo">
+    <div id="museum-progress-line" class="museum-progress-line" aria-hidden="true"></div>
+
+    <a href="#sala-01" class="nav-brand">
+      <img src="assets/artist/logo.png" alt="Monograma Ashley Martínez" class="nav-brand-logo" />
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Ashley Martínez</span>
+        <span id="nav-current-room" class="nav-brand-room">SALA 01 / 05 — ARTIST STATEMENT</span>
+      </div>
+    </a>
+
+    <div class="nav-rooms" role="list">
+      <a href="#sala-01" class="nav-room-link is-active" data-room="sala-01" role="listitem">
+        <span class="nav-room-num">01</span> Statement
+      </a>
+      <a href="#sala-02" class="nav-room-link" data-room="sala-02" role="listitem">
+        <span class="nav-room-num">02</span> Collection
+      </a>
+      <a href="#sala-03" class="nav-room-link" data-room="sala-03" role="listitem">
+        <span class="nav-room-num">03</span> Process
+      </a>
+      <a href="#sala-04" class="nav-room-link" data-room="sala-04" role="listitem">
+        <span class="nav-room-num">04</span> About
+      </a>
+      <a href="#sala-05" class="nav-room-link" data-room="sala-05" role="listitem">
+        <span class="nav-room-num">05</span> Contact
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="keepsake-btn" class="keepsake-btn" type="button" data-cursor-label="TICKET">
+        <span>NO. 001</span>
+        <span class="hide-sm">· ADMIT ONE</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Desktop Right Edge Wayfinding Rail -->
+  <aside id="side-wayfinding" class="side-wayfinding" aria-label="Mapa de recorrido de salas">
+    <a href="#sala-01" class="side-wayfinding__item is-active" data-room="sala-01">
+      <span class="side-wayfinding__label">01 · STATEMENT</span>
+      <span class="side-wayfinding__tick"></span>
+    </a>
+    <a href="#sala-02" class="side-wayfinding__item" data-room="sala-02">
+      <span class="side-wayfinding__label">02 · COLLECTION</span>
+      <span class="side-wayfinding__tick"></span>
+    </a>
+    <a href="#sala-03" class="side-wayfinding__item" data-room="sala-03">
+      <span class="side-wayfinding__label">03 · PROCESS</span>
+      <span class="side-wayfinding__tick"></span>
+    </a>
+    <a href="#sala-04" class="side-wayfinding__item" data-room="sala-04">
+      <span class="side-wayfinding__label">04 · ABOUT</span>
+      <span class="side-wayfinding__tick"></span>
+    </a>
+    <a href="#sala-05" class="side-wayfinding__item" data-room="sala-05">
+      <span class="side-wayfinding__label">05 · CONTACT</span>
+      <span class="side-wayfinding__tick"></span>
+    </a>
+  </aside>
+
+  <!-- Mobile Bottom Room Bar -->
+  <nav id="mobile-room-bar" class="mobile-room-bar" aria-label="Navegación móvil de salas">
+    <a href="#sala-01" class="is-active" data-room="sala-01">01</a>
+    <a href="#sala-02" data-room="sala-02">02</a>
+    <a href="#sala-03" data-room="sala-03">03</a>
+    <a href="#sala-04" data-room="sala-04">04</a>
+    <a href="#sala-05" data-room="sala-05">05</a>
+  </nav>
+
+  <!-- =====================================================================
+       03. THE DIGITAL MUSEUM
+       ===================================================================== -->
+  <main id="museum-main" class="museum-main">
+
+    <!-- SALA 01 — ARTIST STATEMENT -->
+    <section id="sala-01" class="museum-room museum-room--bone" data-room-title="SALA 01 / 05 — ARTIST STATEMENT">
+      <div class="room-container">
+        <div class="room-signage">
+          <span class="room-signage__index">SALA 01</span>
+          <span class="room-signage__title">ARTIST STATEMENT &amp; CURATORIAL INTRODUCTION</span>
+          <span class="room-signage__note">FOLIO 01 // 2025–2026</span>
+        </div>
+
+        <div class="sala01-grid">
+          <div class="sala01-hero-type" data-reveal>
+            <div class="sala01-eyebrow">
+              <span class="sala01-eyebrow-line" aria-hidden="true"></span>
+              <span class="mono-tag">PORTAFOLIO DE ARTES VISUALES 2025-2026</span>
+            </div>
+
+            <h2 class="sala01-artist-name">
+              <span>Ashley</span>
+              <span class="indent">Martínez</span>
+            </h2>
+
+            <p class="sala01-subtitle">
+              PINTURA TRADICIONAL · MEDIOS DIGITALES · AUDIOVISUAL
+            </p>
+
+            <blockquote class="sala01-pullquote">
+              “No busco copiar la realidad, sino detenerme en lo que esta revela: un rostro, una luz, una ausencia, un instante que guarda una historia.”
+            </blockquote>
+          </div>
+
+          <div class="sala01-portrait-wrap" data-reveal="scale" data-parallax="0.06">
+            <span class="sala01-vertical-caption">EXHIBITION PLATE 00 // ASHLEY MARTÍNEZ</span>
+            <figure class="museum-plate-frame">
+              <img
+                src="assets/artist/hero.jpg"
+                alt="Ashley Martínez — Retrato introductorio de exposición"
+              />
+            </figure>
+            <div class="sala01-seal-overlay" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" />
+                <circle cx="60" cy="60" r="42" stroke="currentColor" stroke-width="1" />
+                <text x="60" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.5" fill="currentColor">EXHIBITION</text>
+                <text x="60" y="69" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11" fill="currentColor">Sala 01</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="sala01-texts">
+          <article class="editorial-block" data-reveal>
+            <div class="editorial-block__header">
+              <h3 class="editorial-block__title">Introducción</h3>
+              <span class="mono-tag">TEXTO 01.A</span>
+            </div>
+            <p class="editorial-block__body editorial-block__body--lead">
+              Mi trabajo explora lo humano desde el retrato, objetos, paisajes y retratos. Me interesa la luz, el color y los detalles que hacen única cada historia, porque ahí se revela algo de la identidad, lo que mostramos, lo que ocultamos y lo que recordamos. A partir de estos intereses abordo temas como la búsqueda de uno mismo, la otredad y la experiencia del extranjero, donde las emociones y los recuerdos se vuelven materia visual. Trabajo principalmente con pintura tradicional, aunque también exploro medios digitales y audiovisuales para ampliar mi lenguaje visual. Mi enfoque parte del realismo porque me interesa captar lo que veo; sin embargo, la imagen siempre conserva el gesto y la materialidad de una pintura. No busco copiar la realidad, sino detenerme en lo que esta revela: un rostro, una luz, una ausencia, un instante que guarda una historia. En conjunto, mi obra es una búsqueda de lo que nos hace humanos y de cómo nos vemos, nos recordamos y nos reconocemos en los demás. Es un espacio para observar la identidad como algo cambiante, hecho de memoria, emoción y encuentros con el otro.
+            </p>
+          </article>
+
+          <article class="editorial-block" data-reveal>
+            <div class="editorial-block__header">
+              <h3 class="editorial-block__title">Statement</h3>
+              <span class="mono-tag">TEXTO 01.B</span>
+            </div>
+            <p class="editorial-block__body">
+              Mi práctica artística se desarrolla a partir de la observación y la exploración de aquello que conforma nuestra experiencia del mundo. Me interesa cómo nos relacionamos con nuestro entorno, cómo construimos nuestra identidad y cómo las emociones, la memoria y el encuentro con lo diferente transforman nuestra manera de percibir la realidad. A través de la pintura y la exploración de distintos temas, imágenes y formas de representación, busco comprender cómo lo visible puede adquirir otros significados más allá de su apariencia. Me interesa la capacidad de las imágenes para evocar experiencias, despertar sensaciones y generar preguntas sobre nuestra relación con nosotros mismos, los demás y los espacios que habitamos. Entiendo mi proceso artístico como una búsqueda en constante transformación, en la que la observación, la experimentación y el aprendizaje abren nuevas posibilidades de expresión y reflexión.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALA 02 — THE COLLECTION -->
+    <section id="sala-02" class="museum-room museum-room--cream" data-room-title="SALA 02 / 05 — THE COLLECTION">
+      <div class="room-container">
+        <div class="room-signage">
+          <span class="room-signage__index">SALA 02</span>
+          <span class="room-signage__title">THE COLLECTION — GALERÍA DE OBRAS</span>
+          <span class="room-signage__note">6 PIEZAS CATALOGADAS (2025–2026)</span>
+        </div>
+
+        <div class="collection-intro-row" data-reveal>
+          <h2 class="collection-headline">
+            Obras de memoria, <em>identidad</em> y percepción.
+          </h2>
+          <div class="collection-index-bar" aria-label="Índice rápido de placas">
+            <button type="button" class="plate-jump-btn" data-jump-plate="donde-estoy">01 ¿Dónde estoy?</button>
+            <button type="button" class="plate-jump-btn" data-jump-plate="me-quiero-ir">02 Me quiero ir de aquí</button>
+            <button type="button" class="plate-jump-btn" data-jump-plate="me-myself-and-i">03 Me, myself and I</button>
+            <button type="button" class="plate-jump-btn" data-jump-plate="pa">04 Pá</button>
+            <button type="button" class="plate-jump-btn" data-jump-plate="el-valor-tapeado">05 El valor tapeado</button>
+            <button type="button" class="plate-jump-btn" data-jump-plate="kali">06 Kali</button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Curatorial Exhibition Pieces injected from js/data.js -->
+        <div id="collection-exhibition" class="collection-exhibition"></div>
+      </div>
+    </section>
+
+    <!-- SALA 03 — CREATIVE PROCESS -->
+    <section id="sala-03" class="museum-room museum-room--beige" data-room-title="SALA 03 / 05 — CREATIVE PROCESS">
+      <div class="room-container">
+        <div class="room-signage">
+          <span class="room-signage__index">SALA 03</span>
+          <span class="room-signage__title">CREATIVE PROCESS — MESA DE INVESTIGACIÓN VISUAL</span>
+          <span class="room-signage__note">FRAGMENTOS, ESTUDIOS Y PRÁCTICA DE TALLER</span>
+        </div>
+
+        <div class="process-intro" data-reveal>
+          <h2 class="process-heading">
+            Archivo material de trazos, bocetos y observación.
+          </h2>
+          <p class="process-lead">
+            Cada pintura conserva el gesto y la materialidad de su construcción: fragmentos de pincelada, trazos preliminares, fotografías antiguas y estudios de luz que anteceden a la obra final. Selecciona cualquier lámina para inspeccionar su relación con la pieza completa.
+          </p>
+        </div>
+
+        <!-- Pinned Materiality Studies injected from js/data.js -->
+        <div id="research-table" class="research-table"></div>
+
+        <!-- Atelier Practices & Services (Verbatim from /servicios) -->
+        <div class="atelier-section" data-reveal>
+          <div class="atelier-header">
+            <h3>Prácticas y encargos de taller</h3>
+            <span class="mono-tag">SERVICIOS — QUE PUEDO OFRECER</span>
+          </div>
+
+          <div class="atelier-list">
+            <article class="atelier-item">
+              <img
+                src="assets/services/service-pintura.webp"
+                alt="Pintura y dibujo por encargo"
+                class="atelier-item__img"
+                loading="lazy"
+              />
+              <div>
+                <span class="atelier-item__code">DISCIPLINA 01</span>
+                <h4 class="atelier-item__title">PINTURA Y DIBUJO POR ENCARGO</h4>
+                <p class="atelier-item__desc">
+                  Retratos, ilustraciones y obras personalizadas, realizadas a partir de tus ideas, fotografías o referencias, buscando darles una interpretación propia.
+                </p>
+              </div>
+            </article>
+
+            <article class="atelier-item">
+              <img
+                src="assets/services/service-digital.webp"
+                alt="Arte digital y contenido visual"
+                class="atelier-item__img"
+                loading="lazy"
+              />
+              <div>
+                <span class="atelier-item__code">DISCIPLINA 02</span>
+                <h4 class="atelier-item__title">ARTE DIGITAL Y CONTENIDO VISUAL</h4>
+                <p class="atelier-item__desc">
+                  Ilustraciones digitales y propuestas visuales creativas para proyectos personales, plataformas digitales o necesidades específicas.
+                </p>
+              </div>
+            </article>
+
+            <article class="atelier-item">
+              <img
+                src="assets/services/service-audiovisual.webp"
+                alt="Edición de video, contenido audiovisual, publicidad"
+                class="atelier-item__img"
+                loading="lazy"
+              />
+              <div>
+                <span class="atelier-item__code">DISCIPLINA 03</span>
+                <h4 class="atelier-item__title">EDICIÓN DE VIDEO, CONTENIDO AUDIOVISUAL, PUBLICIDAD</h4>
+                <p class="atelier-item__desc">
+                  Edición de videos para redes sociales, proyectos creativos y piezas audiovisuales destinadas a comunicar ideas o presentar productos. Creación de recursos visuales y propuestas artísticas para promocionar productos, proyectos o marcas, integrando creatividad y comunicación visual.
+                </p>
+              </div>
+            </article>
+
+            <article class="atelier-item">
+              <img
+                src="assets/services/service-ceramica.webp"
+                alt="Modelado y cerámica"
+                class="atelier-item__img"
+                loading="lazy"
+              />
+              <div>
+                <span class="atelier-item__code">DISCIPLINA 04</span>
+                <h4 class="atelier-item__title">MODELADO Y CERÁMICA</h4>
+                <p class="atelier-item__desc">
+                  Exploración tridimensional mediante el modelado en arcilla, plastilina y técnicas cerámicas, según las necesidades del proyecto.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALA 04 — ABOUT THE ARTIST -->
+    <section id="sala-04" class="museum-room museum-room--bone" data-room-title="SALA 04 / 05 — ABOUT THE ARTIST">
+      <div class="room-container">
+        <div class="room-signage">
+          <span class="room-signage__index">SALA 04</span>
+          <span class="room-signage__title">ABOUT THE ARTIST — CATÁLOGO Y TRAYECTORIA</span>
+          <span class="room-signage__note">CARACAS, VENEZUELA — QUITO, ECUADOR</span>
+        </div>
+
+        <div class="about-spread">
+          <div class="about-portrait-col" data-reveal="scale" data-parallax="0.05">
+            <figure class="about-portrait-frame">
+              <img
+                src="assets/artist/sobremi.png"
+                alt="Ashley Martínez — Retrato biográfico"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-catalog-caption">
+              <span>FIG. 04 // SOBRE MÍ</span>
+              <span>ASHLEY SARAÍ MARTÍNEZ PITA</span>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <h2 class="about-title">Sobre mí</h2>
+            <p class="about-bio-text">
+              Ya que has recorrido mi obra, permíteme presentarme. Mucho gusto, soy Ashley. Tengo 24 años, estudio Artes Plásticas y nací en Caracas, Venezuela, aunque vivo en Ecuador desde 2017. Todavía estoy descubriendo mi camino y encontrando nuevas formas de expresarme a través del arte. Ser extranjera me ha llevado a sentir que pertenezco un poco a dos lugares y, al mismo tiempo, a ninguno del todo. Esta experiencia ha despertado mi interés por la identidad, la memoria, la nostalgia y la otredad. Mis emociones forman parte de quien soy y también de mi obra. Para mí, el arte es una manera de explorar lo que llevo dentro y compartir mi forma de sentir, pensar e interpretar el mundo.
+            </p>
+
+            <!-- Curated Curriculum Dossier (verbatim from /curriculum) -->
+            <div class="cv-dossier">
+              <div class="cv-dossier__head">
+                <span class="mono-tag">DOSSIER BIOGRÁFICO &amp; CURRÍCULUM</span>
+                <div class="cv-dossier__actions">
+                  <button id="open-cv-btn" class="dossier-btn" type="button" data-cursor-label="VER CV">
+                    Ver hoja de Currículum
+                  </button>
+                  <a
+                    href="https://europa.eu/europass/eportfolio/screen/share/3be90da7-684d-4688-b56d-83cc5f21ccf4?lang=es"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="dossier-btn"
+                  >
+                    Ver mi currículum en Europass →
+                  </a>
+                </div>
+              </div>
+
+              <div class="cv-facts-grid">
+                <div>
+                  <span class="cv-fact__k">NOMBRE COMPLETO</span>
+                  <span class="cv-fact__v">Ashley Saraí Martínez Pita</span>
+                </div>
+                <div>
+                  <span class="cv-fact__k">NACIMIENTO</span>
+                  <span class="cv-fact__v">21 May 2002 · Caracas, Venezuela</span>
+                </div>
+                <div>
+                  <span class="cv-fact__k">RESIDENCIA ACTUAL</span>
+                  <span class="cv-fact__v">Quito, Ecuador (desde 2017)</span>
+                </div>
+                <div>
+                  <span class="cv-fact__k">FORMACIÓN PRINCIPAL</span>
+                  <span class="cv-fact__v">Estudiante de Artes Plásticas · Bachillerato U.E Oxford</span>
+                </div>
+              </div>
+
+              <div class="cv-timeline">
+                <div class="cv-entry">
+                  <span class="cv-entry__period">3 SEP 2017 – 31 JUL 2020</span>
+                  <div>
+                    <h4 class="cv-entry__role">Bachillerato U.E Oxford (EQF level 4)</h4>
+                    <div class="cv-entry__org">Salcedo, Ecuador</div>
+                  </div>
+                </div>
+                <div class="cv-entry">
+                  <span class="cv-entry__period">2 MAY 2025 – 2 MAY 2026</span>
+                  <div>
+                    <h4 class="cv-entry__role">Vendedora / Cajera y Atención al Cliente</h4>
+                    <div class="cv-entry__org">Amarti · Quito, Ecuador</div>
+                    <p class="cv-entry__desc">Responsable de la atención al cliente para la venta de ropa íntima y casual femenina, manejo de redes, envíos y cobros.</p>
+                  </div>
+                </div>
+                <div class="cv-entry">
+                  <span class="cv-entry__period">1 AUG 2021 – 30 MAR 2024</span>
+                  <div>
+                    <h4 class="cv-entry__role">Vendedora / Cajera y Atención al Cliente</h4>
+                    <div class="cv-entry__org">Ana Lucia's Market · Quito, Ecuador</div>
+                    <p class="cv-entry__desc">Responsable de atender, cobrar, recibir pedidos, ordenar/asear, abrir y cerrar el minimarket.</p>
+                  </div>
+                </div>
+                <div class="cv-entry">
+                  <span class="cv-entry__period">2 JAN 2021 – 1 MAY 2021</span>
+                  <div>
+                    <h4 class="cv-entry__role">Vendedora / Cajera y Atención al Cliente</h4>
+                    <div class="cv-entry__org">Lucia's · Quito, Ecuador</div>
+                    <p class="cv-entry__desc">Responsable de dar degustaciones de quesos, mermeladas y mantequillas a clientes, cobrar, organizar el stand, limpiar/asear, entregar caja.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALA 05 — CONTACT / VISITOR INFORMATION -->
+    <section id="sala-05" class="museum-room museum-room--cream" data-room-title="SALA 05 / 05 — VISITOR INFORMATION">
+      <div class="room-container">
+        <div class="room-signage">
+          <span class="room-signage__index">SALA 05</span>
+          <span class="room-signage__title">CONTACT / VISITOR INFORMATION</span>
+          <span class="room-signage__note">LIBRO DE VISITANTES Y CONSULTAS</span>
+        </div>
+
+        <div class="contact-grid">
+          <div data-reveal>
+            <h2 class="contact-prompt">
+              ¿Tienes una idea en mente? Me encantará conocerla y explorar contigo cómo convertirla en una propuesta visual.
+            </h2>
+
+            <div class="contact-plaques">
+              <a href="mailto:sallydrxws@gmail.com" class="contact-plaque">
+                <span class="contact-plaque__k">CORREO ELECTRÓNICO</span>
+                <span class="contact-plaque__v">sallydrxws@gmail.com</span>
+              </a>
+              <a href="tel:+593962788641" class="contact-plaque">
+                <span class="contact-plaque__k">TELÉFONO</span>
+                <span class="contact-plaque__v">(+593) 962788641</span>
+              </a>
+              <a
+                href="https://www.instagram.com/SALLY__DRAWS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-plaque"
+              >
+                <span class="contact-plaque__k">INSTAGRAM</span>
+                <span class="contact-plaque__v">@SALLY__DRAWS</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@sallydrxws"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-plaque"
+              >
+                <span class="contact-plaque__k">TIKTOK · UBICACIÓN</span>
+                <span class="contact-plaque__v">@sallydrxws · Quito, Ecuador</span>
+              </a>
+            </div>
+
+            <form id="visitor-form" class="visitor-form" novalidate>
+              <div class="visitor-form__row">
+                <div class="field-group">
+                  <label for="f-nombre" class="field-label">Nombre *</label>
+                  <input id="f-nombre" name="nombre" type="text" class="field-input" required />
+                </div>
+                <div class="field-group">
+                  <label for="f-apellido" class="field-label">Apellido *</label>
+                  <input id="f-apellido" name="apellido" type="text" class="field-input" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="f-email" class="field-label">Email *</label>
+                <input id="f-email" name="email" type="email" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label for="f-mensaje" class="field-label">Mensaje *</label>
+                <textarea id="f-mensaje" name="mensaje" rows="3" class="field-input" required></textarea>
+              </div>
+              <button type="submit" class="visitor-form__submit">Enviar</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="contact-visual-col" data-reveal="scale">
+            <figure class="contact-art-frame">
+              <img
+                src="assets/artist/mamo.png"
+                alt="Ashley Martínez — Imagen de cierre y contacto"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-catalog-caption">
+              <span>SALIDA DE EXPOSICIÓN // QUITO, ECUADOR</span>
+              <span>SALLYDRXWS@GMAIL.COM</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="museum-closing" data-reveal>
+          <p class="closing-phrase">THANK YOU FOR VISITING.</p>
+          <div class="closing-meta">
+            <span>© 2026 Ashley Martínez. Todos los derechos reservados.</span>
+            <span>·</span>
+            <span>INVITATION No. 001 — DIGITAL ART EXPERIENCE</span>
+          </div>
+          <button id="replay-ticket-btn" class="replay-ticket-btn" type="button">
+            Volver a la Invitación No. 001 ↑
+          </button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       04. INDIVIDUAL ARTWORK EXHIBITION MODAL
+       ===================================================================== -->
+  <div
+    id="artwork-modal"
+    class="museum-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-artwork-title"
+    aria-hidden="true"
+  >
+    <div class="museum-modal__bar">
+      <span id="modal-plate-tag" class="mono-tag">PLACA 01 // AM-2025-01</span>
+      <div style="display:flex; gap:0.65rem; align-items:center;">
+        <button id="modal-zoom-btn" class="museum-modal__close" type="button">Ampliar imagen</button>
+        <button id="modal-close-btn" class="museum-modal__close" type="button">Cerrar ×</button>
+      </div>
+    </div>
+
+    <div class="museum-modal__body">
+      <div class="modal-stage-panel">
+        <div id="modal-img-frame" class="modal-img-frame" title="Haz clic para ampliar o reducir">
+          <img
+            id="modal-main-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+          />
+        </div>
+        <div id="modal-thumbs" class="modal-thumbs" aria-label="Vistas y detalles de la obra"></div>
+      </div>
+
+      <div class="modal-info-panel">
+        <span id="modal-spec-line" class="mono-tag"></span>
+        <h2 id="modal-artwork-title" class="modal-title"></h2>
+
+        <div class="exhibit-plaque__specs">
+          <div>
+            <span class="spec-cell__k">AÑO</span>
+            <span id="modal-year" class="spec-cell__v"></span>
+          </div>
+          <div>
+            <span class="spec-cell__k">TÉCNICA</span>
+            <span id="modal-technique" class="spec-cell__v"></span>
+          </div>
+          <div>
+            <span class="spec-cell__k">MATERIALES / MEDIDAS</span>
+            <span id="modal-materials" class="spec-cell__v"></span>
+          </div>
+        </div>
+
+        <p id="modal-description" class="exhibit-plaque__desc"></p>
+
+        <div class="modal-nav-row">
+          <button id="modal-prev-btn" class="dossier-btn" type="button">← Obra anterior</button>
+          <button id="modal-next-btn" class="dossier-btn" type="button">Siguiente obra →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       05. ARCHIVE DIALOG (CV SHEET OR KEEPSAKE STUB)
+       ===================================================================== -->
+  <div
+    id="archive-dialog"
+    class="archive-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="archive-dialog-title"
+    aria-hidden="true"
+  >
+    <div class="archive-dialog__card">
+      <div class="archive-dialog__head">
+        <span id="archive-dialog-title" class="mono-tag">ARCHIVO</span>
+        <button id="archive-close-btn" class="museum-modal__close" type="button">Cerrar ×</button>
+      </div>
+      <div id="archive-dialog-content"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
